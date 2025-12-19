@@ -1,0 +1,18 @@
+services:
+  pg_astronomic_catalog:
+    image: postgres:latest
+    restart: always
+    ports:
+      - ${POSTGRES_PORT_LOCAL}:${POSTGRES_PORT_REMOTE}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ${POSTGRES_VOLUME_DATA}:/var/lib/postgresql
+
+#! 3000 -> frontend
+#! 3001 -> backend
+#! 3002 -> pg
+#! 3003 -> mongo
+#! 3004 -> ?????
